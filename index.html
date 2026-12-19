@@ -452,7 +452,7 @@ async function adminScreen(){
   catch(e){console.error("admin",e);alertMsg("Não foi possível carregar os alunos. Verifique a internet.")}
 }
 let SPK={};
-const LV={k:"Kids",b:"Básico",i:"Intermediário",a:"Avançado",v:"Vocabulário",t:"Textos",h:"Histórias"};
+const LV={k:"Kids",b:"Básico",i:"Intermediário",a:"Avançado",v:"Vocabulário",t:"Textos",h:"Histórias",c:"Curinga"};
 
 // ---------- estado local ----------
 function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
@@ -597,6 +597,7 @@ function vozSheet(){
   });
 }
 function whoOf(x,i){
+  if(x.lv==="c")return {name:"Você",you:true};
   if(x.kw){const n=x.kw[i];return {name:n,you:n==="Você",kid:n==="Você",k:1}}
   const sp=x.id&&/^[LS]/.test(x.id)?SPK[x.id.slice(1)]:null;
   if(sp)return sp[1][i]==="Y"?{name:"Você",you:true}:{name:sp[0]};
@@ -635,7 +636,7 @@ function home(){stopSpeak();
   ${load("ee_inst_seen",0)?"":installBanner()}
   ${statLine()}
   ${resumeBtn()}
-  <div class="bar">${(kidsMode?(isAdmin?[["all","← Adulto"]].concat(KF):KF):[["all","Todas"],["b","Básico"],["i","Intermediário"],["a","Avançado"],["v","Vocabulário"],["t","Textos"],["h","📖 Histórias"],["jogos","🎮 Jogos"],["m","Meus textos"]].concat(isAdmin?[["kall","🧒 Kids"]]:[])).map(([k,t])=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${t}${INFO[k]?infoBtn(k):""}</button>`).join("")}
+  <div class="bar">${(kidsMode?(isAdmin?[["all","← Adulto"]].concat(KF):KF):[["all","Todas"],["b","Básico"],["i","Intermediário"],["a","Avançado"],["v","Vocabulário"],["t","Textos"],["h","📖 Histórias"],["c","🔁 Curinga"],["jogos","🎮 Jogos"],["m","Meus textos"]].concat(isAdmin?[["kall","🧒 Kids"]]:[])).map(([k,t])=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${t}${INFO[k]?infoBtn(k):""}</button>`).join("")}
   <span class="stat">${ok}/${total} concluídas</span></div>
   ${!kidsMode&&filter==="m"?addPanel():""}
   ${filter==="album"?album():""}
